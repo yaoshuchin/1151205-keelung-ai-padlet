@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨域協作與 PBL 探究：教學 APP 在課 堂上的應用</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Password Gate -->
+  <div id="gateOverlay" class="gate-overlay">
+    <div id="gateCard" class="gate-card">
+      <div class="gate-icon">🔒</div>
+      <h2 class="gate-title">跨域協作與 PBL 探究：教學 APP 在課 堂上的應用</h2>
+      <p class="gate-sub">此看板受密碼保護，請輸入密碼以檢視內容</p>
+      <form id="gateForm" autocomplete="off">
+        <div class="gate-input-wrap">
+          <input
+            id="gateInput"
+            class="gate-input"
+            type="password"
+            inputmode="numeric"
+            placeholder="請輸入密碼"
+            required
+          />
+          <button id="togglePwBtn" class="gate-toggle-pw" type="button" aria-label="顯示或隱藏密碼">👁️</button>
+        </div>
+        <div id="gateError" class="gate-error"></div>
+        <button class="gate-btn" type="submit">解鎖看板</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <header class="board-header">
+      <div class="header-left">
+        <div class="brand-row">
+          <span class="padlet-badge">📌 Padlet</span>
+          <span id="boardMeta"></span>
+        </div>
+        <h1 id="boardTitle" class="board-title"></h1>
+        <p id="boardSubtitle" class="board-subtitle"></p>
+      </div>
+      <div class="header-actions">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" type="text" placeholder="搜尋貼文、作者、分欄..." />
+          <button id="searchClear" class="search-clear" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+        <button id="slideshowBtn" class="tool-btn" type="button">▶ 投影片</button>
+        <button id="shareBtn" class="tool-btn" type="button">↗ 分享</button>
+        <button id="lockBtn" class="tool-btn" type="button" title="鎖定看板">🔒 鎖定</button>
+      </div>
+    </header>
+
+    <!-- Quick Section Jump Bar -->
+    <nav id="sectionNav" class="section-nav" aria-label="快速切換分欄"></nav>
+
+    <!-- Horizontal Shelf Columns -->
+    <main id="shelfBoard" class="shelf-board"></main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <button class="modal-close" type="button" aria-label="關閉">✕</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="放大預覽" />
+  </div>
+
+  <!-- Markdown Viewer Modal -->
+  <div id="mdModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <button class="modal-close" type="button" aria-label="關閉">✕</button>
+    <div class="modal-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <h3 id="mdTitle" style="font-size:1.1rem;"></h3>
+        <a id="mdDownloadLink" class="slide-btn" href="#" download style="text-decoration:none;color:inherit;">⬇️ 下載檔案</a>
+      </div>
+      <pre id="mdContent" style="white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:0.88rem;line-height:1.65;background:#f6f8fa;padding:16px;border-radius:10px;border:1px solid #e5e7eb;"></pre>
+    </div>
+  </div>
+
+  <!-- Slideshow Modal -->
+  <div id="slideshowModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <button class="modal-close" type="button" aria-label="關閉">✕</button>
+    <div class="slideshow-panel">
+      <div id="slideshowBody"></div>
+      <div class="slideshow-controls">
+        <button id="prevSlideBtn" class="slide-btn" type="button">← 上一則</button>
+        <span id="slideCounter" style="font-size:0.85rem;color:#59636e;"></span>
+        <button id="nextSlideBtn" class="slide-btn" type="button">下一則 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <button class="modal-close" type="button" aria-label="關閉">✕</button>
+    <div class="modal-panel" style="max-width:440px;text-align:center;">
+      <h3 style="margin-bottom:12px;">分享此看板</h3>
+      <p style="font-size:0.85rem;color:#59636e;margin-bottom:14px;">存取密碼：<strong>049</strong></p>
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <input id="shareUrlInput" type="text" readonly style="flex:1;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:0.85rem;" />
+        <button id="copyShareUrlBtn" class="slide-btn" type="button">📋 複製連結</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
